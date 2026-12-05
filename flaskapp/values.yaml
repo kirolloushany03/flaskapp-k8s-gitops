@@ -1,0 +1,50 @@
+ingress:
+  enabled: true
+  className: nginx
+  host: flask-app.com
+  tlsSecretName: flask-tls-secret
+
+nodePort:
+  enabled: true
+  name: flask-nodeport-service
+  port: 5002
+  nodePort: 30008
+
+service:
+  name: flask-service
+  type: ClusterIP
+  port: 80
+  targetPort: 5002
+
+replicaCount: 2
+
+imagePullSecrets: []
+
+image:
+  repository: kirollous03/flask-app
+  tag: "v1"
+  pullPolicy: IfNotPresent
+
+database:
+  host: db-service
+  name: BucketList
+  user: root
+  existingSecret: mysql-secret
+  passwordKey: MYSQL_PASSWORD
+
+resources:
+  requests:
+    memory: "64Mi"
+    cpu: "100m"
+  limits:
+    memory: "256Mi"
+    cpu: "300m"
+
+limitRange:
+  enabled: true
+  defaultRequest:
+    cpu: "100m"
+    memory: "128Mi"
+  defaultLimit:
+    cpu: "500m"
+    memory: "512Mi"
