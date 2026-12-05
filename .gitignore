@@ -1,0 +1,10 @@
+# Helm packaged charts
+*.tgz
+
+# TLS certificates and keys
+tls.key
+tls.crt
+
+# OS generated files
+.DS_Store
+Thumbs.db
