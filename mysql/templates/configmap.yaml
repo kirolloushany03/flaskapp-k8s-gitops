@@ -4,4 +4,5 @@ metadata:
   name: mysql-config
   namespace: {{ .Release.Namespace }}
 data:
-  MYSQL_DATABASE: {{ .Values.database.name | quote }}
+  MYSQL_TCP_PORT: {{ .Values.service.port | quote }}
+  TZ: {{ .Values.timezone | quote }}
