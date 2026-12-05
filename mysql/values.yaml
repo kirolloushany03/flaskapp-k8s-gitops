@@ -1,0 +1,38 @@
+replicaCount: 1
+
+service:
+  name: db-service
+  type: ClusterIP
+  port: 3306
+
+image:
+  repository: kirollous03/mysql-db
+  tag: "v1"
+  pullPolicy: IfNotPresent
+  # if it is not cached in the node, it will be pulled from the registry
+
+imagePullSecrets:
+  - name: regcred
+
+database:
+  name: BucketList
+
+auth:
+  existingSecret: mysql-secret
+  rootPasswordKey: MYSQL_ROOT_PASSWORD
+
+storage:
+  size: 500Mi
+  storageClassName: standard
+
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "250m"
+  limits:
+    memory: "512Mi"
+    cpu: "500m"
+
+networkPolicy:
+  enabled: true
+  allowedAppLabel: flask-app
