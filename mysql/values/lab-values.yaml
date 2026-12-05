@@ -1,0 +1,8 @@
+replicaCount: 1
+
+image:
+  repository: kirollous03/mysql-db
+  tag: "v1"
+
+storage:
+  size: 500Mi
