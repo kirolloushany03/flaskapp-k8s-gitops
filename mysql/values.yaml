@@ -14,8 +14,7 @@ image:
 imagePullSecrets:
   - name: regcred
 
-database:
-  name: BucketList
+timezone: "UTC"
 
 auth:
   existingSecret: mysql-secret
