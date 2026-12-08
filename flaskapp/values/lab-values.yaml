@@ -1,12 +1,9 @@
 replicaCount: 2
-
 image:
   repository: kirollous03/flask-app
-  tag: "v1"
-
+  tag: "1.0.0-7f0fb1e"
 ingress:
   enabled: true
   host: flask-app.com
-
 nodePort:
   enabled: true
