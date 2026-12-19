@@ -7,3 +7,6 @@ data:
   MYSQL_DATABASE_USER: {{ .Values.database.user | quote }}
   MYSQL_DATABASE_DB: {{ .Values.database.name | quote }}
   MYSQL_DATABASE_HOST: {{ .Values.database.host | quote }}
+  OTEL_ENABLED: {{ .Values.otel.enabled | quote }}
+  OTEL_SERVICE_NAME: {{ .Values.otel.serviceName | quote }}
+  OTEL_EXPORTER_OTLP_ENDPOINT: {{ .Values.otel.endpoint | quote }}
