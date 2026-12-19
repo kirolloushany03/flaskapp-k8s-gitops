@@ -48,3 +48,8 @@ limitRange:
   defaultLimit:
     cpu: "500m"
     memory: "512Mi"
+
+otel:
+  enabled: true
+  serviceName: flaskapp
+  endpoint: "http://my-collector-collector.telemetry.svc.cluster.local:4317"
